@@ -3,98 +3,320 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel del Profesor | Mis Manos Hablarán</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
          :root {
-            --ink: #0d1117;
-            --paper: #f5f2ec;
-            --accent: #2563eb;
-            --accent-light: #dbeafe;
+            --ink: #0a0f1e;
+            --paper: #f7f5f0;
+            --cream: #fffdf8;
+            --blue: #1d4ed8;
+            --blue-light: #e0e9ff;
+            --blue-mid: #3b6bef;
+            --green: #059669;
+            --green-light: #d1fae5;
+            --red: #dc2626;
             --muted: #6b7280;
-            --border: #e2ddd6;
-            --success: #16a34a;
+            --border: #e5e0d8;
+            --shadow: 0 4px 24px rgba(10, 15, 30, .09);
+            --shadow-lg: 0 12px 48px rgba(10, 15, 30, .14);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
         
         body {
             background: var(--paper);
+            font-family: 'Outfit', sans-serif;
             min-height: 100vh;
+            color: var(--ink);
+        }
+        /* ── TOP NAV ── */
+        
+        .topnav {
+            background: var(--ink);
+            color: #fff;
+            padding: 0 2rem;
+            height: 64px;
             display: flex;
             align-items: center;
-            justify-content: center;
-            font-family: 'DM Sans', sans-serif;
-            padding: 2rem;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
         
-        .card {
-            background: #fff;
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            width: 100%;
-            max-width: 440px;
-            padding: 2.5rem;
+        .topnav-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            letter-spacing: .02em;
+        }
+        
+        .topnav-brand span {
+            color: #7eaaff;
+        }
+        
+        .topnav-badge {
+            background: #7eaaff22;
+            border: 1px solid #7eaaff44;
+            color: #7eaaff;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 14px;
+            border-radius: 100px;
+            letter-spacing: .05em;
+        }
+        /* ── HERO ── */
+        
+        .hero {
+            background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
+            color: #fff;
+            padding: 3.5rem 2rem 2.5rem;
             position: relative;
-            shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
         }
         
-        .card::before {
+        .hero::before {
+            content: '🤟';
+            position: absolute;
+            right: -20px;
+            top: -20px;
+            font-size: 140px;
+            opacity: .08;
+            transform: rotate(-15deg);
+        }
+        
+        .hero-inner {
+            max-width: 680px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            line-height: 1.2;
+            margin-bottom: .6rem;
+        }
+        
+        .hero h1 span {
+            color: #93c5fd;
+        }
+        
+        .hero p {
+            color: #bfdbfe;
+            font-size: .95rem;
+            font-weight: 300;
+        }
+        /* ── TABS ── */
+        
+        .tab-bar {
+            background: var(--cream);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: center;
+            gap: 0;
+            sticky: top 64px;
+        }
+        
+        .tab-btn {
+            padding: 1rem 2rem;
+            border: none;
+            background: transparent;
+            font-family: 'Outfit', sans-serif;
+            font-size: .9rem;
+            font-weight: 500;
+            color: var(--muted);
+            cursor: pointer;
+            position: relative;
+            transition: color .2s;
+        }
+        
+        .tab-btn::after {
             content: '';
             position: absolute;
-            top: 0;
+            bottom: 0;
             left: 0;
             right: 0;
-            height: 4px;
-            background: var(--accent);
-            border-radius: 20px 20px 0 0;
+            height: 3px;
+            background: var(--blue);
+            border-radius: 3px 3px 0 0;
+            transform: scaleX(0);
+            transition: transform .25s;
         }
         
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            background: var(--accent-light);
-            color: var(--accent);
-            font-size: 11px;
-            font-weight: 700;
-            padding: 4px 12px;
-            border-radius: 100px;
-            margin-bottom: 1rem;
+        .tab-btn.active {
+            color: var(--blue);
         }
         
-        h2 {
-            font-family: 'Syne', sans-serif;
-            font-size: 1.8rem;
+        .tab-btn.active::after {
+            transform: scaleX(1);
+        }
+        
+        .tab-btn:hover {
             color: var(--ink);
-            margin-bottom: 0.5rem;
+        }
+        /* ── LAYOUT ── */
+        
+        .main {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem 5rem;
         }
         
-        h2 span {
-            color: var(--accent);
+        .section {
+            display: none;
         }
         
-        .subtitle {
-            color: var(--muted);
-            font-size: 0.85rem;
+        .section.active {
+            display: block;
+        }
+        /* ── CARD ── */
+        
+        .card {
+            background: var(--cream);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
             margin-bottom: 1.5rem;
         }
         
-        .file-zone {
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem;
+            margin-bottom: .35rem;
+        }
+        
+        .card-title span {
+            color: var(--blue);
+        }
+        
+        .card-sub {
+            color: var(--muted);
+            font-size: .85rem;
+            margin-bottom: 1.5rem;
+        }
+        /* ── UPLOAD ZONE ── */
+        
+        .upload-zone {
             border: 2px dashed var(--border);
-            border-radius: 15px;
-            padding: 2rem;
+            border-radius: 14px;
+            padding: 2.5rem 1.5rem;
             text-align: center;
             position: relative;
-            background: #fafafa;
-            margin-bottom: 1.5rem;
+            background: var(--paper);
+            cursor: pointer;
+            transition: border-color .25s, background .25s;
+            margin-bottom: 1.25rem;
         }
         
-        .file-zone input {
+        .upload-zone:hover {
+            border-color: var(--blue-mid);
+            background: var(--blue-light);
+        }
+        
+        .upload-zone input[type="file"] {
             position: absolute;
             inset: 0;
             opacity: 0;
             cursor: pointer;
+            width: 100%;
+            height: 100%;
         }
         
-        #whatsapp-link {
+        .upload-icon {
+            font-size: 2.8rem;
+            margin-bottom: .5rem;
+        }
+        
+        .upload-main {
+            font-weight: 600;
+            font-size: .95rem;
+            color: var(--ink);
+        }
+        
+        .upload-sub {
+            font-size: .78rem;
+            color: var(--muted);
+            margin-top: .25rem;
+        }
+        
+        .upload-filename {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            background: var(--green-light);
+            color: var(--green);
+            font-size: .82rem;
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+        
+        .upload-filename.show {
+            display: flex;
+        }
+        /* ── TEXTAREA ── */
+        
+        textarea {
+            width: 100%;
+            min-height: 110px;
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-family: 'Outfit', sans-serif;
+            font-size: .9rem;
+            resize: vertical;
+            background: var(--paper);
+            color: var(--ink);
+            transition: border-color .2s;
+            margin-bottom: 1rem;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: var(--blue-mid);
+        }
+        /* ── BUTTONS ── */
+        
+        .btn-primary {
+            width: 100%;
+            background: var(--blue);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-family: 'Outfit', sans-serif;
+            font-size: .95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .2s, transform .15s;
+            letter-spacing: .01em;
+        }
+        
+        .btn-primary:hover {
+            background: var(--blue-mid);
+            transform: translateY(-1px);
+        }
+        
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+        
+        .btn-primary:disabled {
+            opacity: .55;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .btn-whatsapp {
+            width: 100%;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -102,61 +324,366 @@
             background: #25d366;
             color: white;
             text-decoration: none;
-            padding: 1rem;
+            padding: 14px;
             border-radius: 12px;
             font-weight: 700;
-            transition: transform 0.2s;
-            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+            font-size: .95rem;
+            transition: background .2s, transform .15s;
+            box-shadow: 0 4px 16px rgba(37, 211, 102, .25);
         }
         
-        #whatsapp-link:hover {
-            transform: translateY(-2px);
+        .btn-whatsapp:hover {
             background: #20ba5a;
+            transform: translateY(-1px);
+        }
+        /* ── STATUS PILL ── */
+        
+        .status-pill {
+            font-size: .8rem;
+            font-weight: 600;
+            text-align: center;
+            margin-top: .75rem;
+            min-height: 24px;
+            transition: all .3s;
+        }
+        
+        .status-pill.success {
+            color: var(--green);
+        }
+        
+        .status-pill.error {
+            color: var(--red);
+        }
+        
+        .status-pill.loading {
+            color: var(--blue);
+        }
+        /* ── IMAGE UPLOAD ── */
+        
+        .img-zone {
+            border: 1px dashed var(--border);
+            border-radius: 10px;
+            padding: .9rem 1.2rem;
+            position: relative;
+            background: var(--paper);
+            cursor: pointer;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            font-size: .85rem;
+            color: var(--muted);
+            transition: border-color .2s, background .2s;
+        }
+        
+        .img-zone:hover {
+            border-color: var(--blue-mid);
+            background: var(--blue-light);
+            color: var(--blue);
+        }
+        
+        .img-zone input {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+        /* ── DIVIDER ── */
+        
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--muted);
+            font-size: .8rem;
+            margin: .5rem 0 1.2rem;
+        }
+        
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+        /* ── NOTICE BOX ── */
+        
+        .notice {
+            background: var(--blue-light);
+            border-left: 4px solid var(--blue);
+            border-radius: 0 10px 10px 0;
+            padding: 12px 16px;
+            font-size: .82rem;
+            color: var(--blue);
+            margin-top: 1.25rem;
+        }
+        /* ── HISTORY LIST ── */
+        
+        .history-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .history-item:last-child {
+            border-bottom: none;
+        }
+        
+        .history-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: var(--blue-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+        
+        .history-body {
+            flex: 1;
+        }
+        
+        .history-text {
+            font-size: .88rem;
+            color: var(--ink);
+            margin-bottom: 4px;
+        }
+        
+        .history-meta {
+            font-size: .75rem;
+            color: var(--muted);
+        }
+        
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            font-size: .7rem;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 100px;
+        }
+        
+        .chip-pending {
+            background: #fef9c3;
+            color: #854d0e;
+        }
+        
+        .chip-accepted {
+            background: var(--green-light);
+            color: var(--green);
+        }
+        
+        .chip-rejected {
+            background: #fee2e2;
+            color: var(--red);
+        }
+        /* ── EMPTY STATE ── */
+        
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--muted);
+        }
+        
+        .empty-state .empty-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .empty-state p {
+            font-size: .9rem;
+        }
+        /* ── SPINNER ── */
+        
+        .spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, .4);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin .7s linear infinite;
+            vertical-align: middle;
+            margin-right: 6px;
+        }
+        
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        /* ── PROGRESS BAR ── */
+        
+        .progress-bar-wrap {
+            display: none;
+            background: var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            height: 6px;
+            margin-bottom: .75rem;
+        }
+        
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--blue), var(--blue-mid));
+            transition: width .3s;
         }
     </style>
 </head>
 
 <body>
 
-    <div class="card">
-        <div class="badge">👨‍🏫 PANEL DEL PROFESOR</div>
-        <h2>Envía tu <span>Material</span></h2>
-        <p class="subtitle">Selecciona tu archivo y envíalo por WhatsApp al administrador para su aprobación inmediata.</p>
+    <!-- TOP NAV -->
+    <nav class="topnav">
+        <div class="topnav-brand">🤟 Mis Manos <span>Hablarán</span></div>
+        <div class="topnav-badge">👨‍🏫 PROFESOR</div>
+    </nav>
 
-        <div class="file-zone">
-            <input type="file" id="file-input">
-            <div style="font-size: 2rem; margin-bottom: 10px;">📎</div>
-            <p id="file-label-main" class="text-blue-600 font-bold">Haz clic para elegir archivo</p>
-            <p id="file-name-display" style="font-size: 0.8rem; color: #16a34a; margin-top: 5px; font-weight: bold;"></p>
+    <!-- HERO -->
+    <div class="hero">
+        <div class="hero-inner">
+            <h1>Tu espacio para <span>compartir</span></h1>
+            <p>Sube material didáctico o publica en el muro de la comunidad. El admin revisará antes de publicar.</p>
         </div>
-
-        <a id="whatsapp-link" href="#" target="_blank">
-            <svg style="width:20px" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>            Enviar por WhatsApp
-        </a>
-
-        <p style="font-size: 0.7rem; color: #999; text-align: center; margin-top: 1.5rem;">
-            Recuerda adjuntar el archivo en el chat que se abrirá.
-        </p>
     </div>
 
+    <!-- TABS -->
+    <div class="tab-bar">
+        <button class="tab-btn active" data-tab="tab-muro">📝 Publicar en Muro</button>
+        <button class="tab-btn" data-tab="tab-video">🎬 Subir Video</button>
+        <button class="tab-btn" data-tab="tab-historial">📋 Mis Publicaciones</button>
+    </div>
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <!-- TAB 1: MURO -->
+        <div id="tab-muro" class="section active">
+            <div class="card">
+                <div class="card-title">Nueva <span>Publicación</span></div>
+                <p class="card-sub">Tu publicación será enviada al administrador para revisión antes de aparecer en el muro.</p>
+
+                <textarea id="post-text" placeholder="¿Qué quieres compartir con la comunidad hoy?"></textarea>
+
+                <div class="divider">imagen opcional</div>
+
+                <div class="img-zone" id="img-zone">
+                    <input type="file" id="post-image" accept="image/*">
+                    <span style="font-size:1.2rem">🖼️</span>
+                    <span id="image-label">Añadir imagen (opcional)</span>
+                </div>
+
+                <div class="progress-bar-wrap" id="post-progress">
+                    <div class="progress-bar-fill" id="post-progress-fill"></div>
+                </div>
+
+                <button class="btn-primary" id="btn-publicar">Enviar a Revisión</button>
+                <div class="status-pill" id="post-status"></div>
+
+                <div class="notice">
+                    🔍 El administrador revisará tu publicación. Una vez aprobada, aparecerá automáticamente en el <strong>Muro de la Comunidad</strong>.
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: VIDEO -->
+        <div id="tab-video" class="section">
+            <div class="card">
+                <div class="card-title">Subir <span>Video</span></div>
+                <p class="card-sub">Selecciona tu video educativo. Se enviará a revisión y el admin lo aprobará antes de publicarlo.</p>
+
+                <div class="upload-zone" id="upload-zone">
+                    <input type="file" id="file-input" accept="video/*">
+                    <div class="upload-icon">📹</div>
+                    <p class="upload-main">Haz clic o arrastra tu video aquí</p>
+                    <p class="upload-sub">MP4, MOV, AVI · Máx. 500 MB</p>
+                </div>
+
+                <div class="upload-filename" id="upload-filename">
+                    <span>✔</span>
+                    <span id="upload-filename-text"></span>
+                </div>
+
+                <div class="progress-bar-wrap" id="video-progress">
+                    <div class="progress-bar-fill" id="video-progress-fill"></div>
+                </div>
+
+                <button class="btn-primary" id="upload-btn">📤 Enviar a Revisión</button>
+                <div class="status-pill" id="upload-status"></div>
+
+                <div class="notice">
+                    📌 El video se guardará en una carpeta de revisión. Cuando el admin lo apruebe, aparecerá en el muro automáticamente.
+                </div>
+            </div>
+
+            <div class="card" style="border-left: 4px solid #25d366;">
+                <div class="card-title" style="font-size:1.1rem">¿Prefieres WhatsApp?</div>
+                <p class="card-sub">Si tu video es muy grande, envíalo directamente al administrador por WhatsApp.</p>
+                <a id="whatsapp-link" class="btn-whatsapp" href="#" target="_blank">
+                    <svg width="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>                    Enviar por WhatsApp
+                </a>
+                <p style="font-size:.72rem; color:var(--muted); text-align:center; margin-top:1rem;">Recuerda adjuntar el archivo en el chat que se abrirá.</p>
+            </div>
+        </div>
+
+        <!-- TAB 3: HISTORIAL -->
+        <div id="tab-historial" class="section">
+            <div class="card">
+                <div class="card-title">Mis <span>Publicaciones</span></div>
+                <p class="card-sub">Estado de tus solicitudes enviadas al administrador.</p>
+                <div id="historial-list">
+                    <div class="empty-state">
+                        <div class="empty-icon">📭</div>
+                        <p>Cargando tus publicaciones...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- TABS JS -->
     <script>
-        const fileInput = document.getElementById('file-input');
-        const nameDisplay = document.getElementById('file-name-display');
-        const waLink = document.getElementById('whatsapp-link');
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById(btn.dataset.tab).classList.add('active');
+            });
+        });
 
-        fileInput.addEventListener('change', function() {
-            if (this.files && this.files[0]) {
-                const fileName = this.files[0].name;
-                nameDisplay.textContent = "✔ Seleccionado: " + fileName;
-
-                // TU NÚMERO DE WHATSAPP (Cámbialo si es necesario)
+        // WhatsApp link update on file select
+        document.getElementById('file-input').addEventListener('change', function() {
+            const filenameEl = document.getElementById('upload-filename');
+            const filenameText = document.getElementById('upload-filename-text');
+            if (this.files[0]) {
+                filenameText.textContent = this.files[0].name + ' · ' + (this.files[0].size / 1024 / 1024).toFixed(1) + ' MB';
+                filenameEl.classList.add('show');
                 const miNumero = "522223745467";
-                const texto = encodeURIComponent("Hola Administrador, adjunto mi material didáctico para revisión: " + fileName);
-                waLink.href = `https://wa.me/${miNumero}?text=${texto}`;
+                const texto = encodeURIComponent("Hola Administrador, adjunto mi material didáctico para revisión: " + this.files[0].name);
+                document.getElementById('whatsapp-link').href = `https://wa.me/${miNumero}?text=${texto}`;
+            }
+        });
+
+        // Image label update
+        document.getElementById('post-image').addEventListener('change', function() {
+            const label = document.getElementById('image-label');
+            const zone = document.getElementById('img-zone');
+            if (this.files[0]) {
+                label.textContent = '✔ ' + this.files[0].name;
+                zone.style.borderColor = 'var(--green)';
+                zone.style.color = 'var(--green)';
             }
         });
     </script>
 
+    <script type="module" src="profesor_dashboard.js"></script>
 </body>
 
 </html>
