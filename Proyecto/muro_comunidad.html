@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Muro de la Comunidad | Mis Manos Hablarán</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/phosphor-icons"></script>
+    <style>
+        body {
+            background-color: #f3f4f6;
+        }
+        
+        .post-card {
+            max-width: 600px;
+            margin: 20px auto;
+        }
+    </style>
+</head>
+
+<body class="p-4 pb-20">
+
+    <nav class="bg-blue-600 text-white p-4 shadow-xl flex justify-between items-center fixed top-0 left-0 w-full z-50">
+        <div class="flex items-center space-x-3 cursor-pointer" onclick="window.location.href='pagina_inicio.html'">
+            <i class="ph-arrow-left-bold text-2xl"></i>
+            <span class="text-xl font-bold">Volver al Dashboard</span>
+        </div>
+    </nav>
+
+    <div class="pt-20">
+        <h1 class="text-center text-3xl font-extrabold text-gray-800 mb-8">Comunidad Mis Manos Hablarán</h1>
+
+        <div id="contenedor-muro" class="space-y-8">
+            <p class="text-center text-gray-500">Cargando publicaciones aceptadas...</p>
+        </div>
+    </div>
+
+    <script type="module" src="muro.js"></script>
+</body>
+
+</html>

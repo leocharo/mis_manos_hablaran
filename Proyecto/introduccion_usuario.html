@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Manos Hablarán | Introducción</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* MISMO FONDO QUE DASHBOARD */
+        
+        body {
+            background-color: #f7f7f7;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-image: url('Letras/logo.jpg');
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: 1150px;
+            opacity: 0.13;
+        }
+        /* Smooth scroll para los enlaces del menú */
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        /* ESTILOS ESPECÍFICOS DEL CARRUSEL */
+        
+        .carousel-item {
+            display: none;
+            /* Ocultar todas por defecto */
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+        }
+        
+        .carousel-item.active {
+            display: block;
+            /* Mostrar solo la activa */
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body class="font-semibold pt-20">
+    <nav class="bg-blue-600 text-white p-4 shadow-xl flex justify-between items-center fixed top-0 left-0 w-full z-50">
+        <div class="flex items-center space-x-3 cursor-pointer" onclick="window.scrollTo(0,0)">
+            <img src="Letras/logo_sin_fondo.png" alt="Logo" class="h-10 w-auto">
+            <span class="text-xl font-bold hidden sm:block">Mis Manos Hablarán</span>
+        </div>
+
+        <div class="hidden lg:flex space-x-8 text-xs font-bold uppercase tracking-wider">
+            <a href="#identidad" class="hover:text-blue-200 transition">Identidad</a>
+            <a href="#problema" class="hover:text-blue-200 transition">Problema</a>
+            <a href="#solucion" class="hover:text-blue-200 transition">Solución</a>
+            <a href="#objetivos" class="hover:text-blue-200 transition">Objetivos</a>
+            <a href="#dif" class="hover:text-blue-200 transition">DIF</a>
+        </div>
+
+        <button onclick="irALogin()" class="bg-white text-blue-600 px-5 py-2 rounded-lg font-bold shadow-md hover:bg-gray-100 transition transform hover:scale-105">
+        Iniciar Sesión
+    </button>
+    </nav>
+
+    <header class="bg-blue-600 text-white text-center py-12 shadow-lg mb-10 overflow-hidden relative">
+        <h1 class="text-5xl font-extrabold tracking-tight relative z-10">Mis Manos Hablarán</h1>
+        <p class="text-xl mt-3 opacity-90 relative z-10">Plataforma Educativa de Lengua de Señas Mexicana</p>
+    </header>
+
+    <main class="max-w-5xl mx-auto p-6 space-y-12 relative z-10">
+
+        <section id="identidad" class="bg-white p-8 rounded-2xl shadow-md border-t-4 border-blue-500">
+            <h2 class="text-3xl font-bold text-blue-700 mb-6 flex items-center cursor-pointer" onclick="toggleInfo('info1','btn1')">
+                <span class="mr-3">🏢</span> Identidad
+            </h2>
+
+            <div class="relative w-full max-w-sm mx-auto overflow-hidden rounded-xl shadow-lg group mb-8 bg-gray-50 border-2 border-dashed border-gray-200 p-3">
+
+                <div id="carousel-images" class="relative aspect-[4/3] w-full">
+                    <div class="carousel-item active w-full h-full">
+                        <img src="Letras/joshua.jpeg" class="w-full h-full object-cover rounded-lg" alt="Joshua Martínez">
+                        <div class="absolute bottom-0 left-0 right-0 bg-black/60 text-white text-center p-3 rounded-b-lg">
+                            <p class="font-bold">Joshua Martínez</p>
+                            <p class="text-xs">Líder Técnico & Arquitectura de Software</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item w-full h-full">
+                        <img src="Letras/leo.png" class="w-full h-full object-cover rounded-lg" alt="Leonardo Chavez">
+                        <div class="absolute bottom-0 left-0 right-0 bg-black/60 text-white text-center p-3 rounded-b-lg">
+                            <p class="font-bold">Leonardo Chavez</p>
+                            <p class="text-xs">Desarrollador Full Stack & UI/UX</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item w-full h-full">
+                        <img src="Letras/jesus.png" class="w-full h-full object-cover rounded-lg" alt="Rodrigo Romero">
+                        <div class="absolute bottom-0 left-0 right-0 bg-black/60 text-white text-center p-3 rounded-b-lg">
+                            <p class="font-bold">Rodrigo Romero</p>
+                            <p class="text-xs">Desarrollador Back-End & Firebase</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item w-full h-full">
+                        <img src="Letras/fernando.jpeg" class="w-full h-full object-cover rounded-lg" alt="Fernando Cano">
+                        <div class="absolute bottom-0 left-0 right-0 bg-black/60 text-white text-center p-3 rounded-b-lg">
+                            <p class="font-bold">Fernando Cano</p>
+                            <p class="text-xs">Especialista en QA & Contenido Educativo</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="prevSlide()" class="absolute left-5 top-1/2 -translate-y-1/2 bg-white/70 text-blue-700 p-2 rounded-full shadow-md hover:bg-white transition opacity-0 group-hover:opacity-100">
+                &lt; </button>
+                <button onclick="nextSlide()" class="absolute right-5 top-1/2 -translate-y-1/2 bg-white/70 text-blue-700 p-2 rounded-full shadow-md hover:bg-white transition opacity-0 group-hover:opacity-100">
+                &gt; </button>
+
+                <div id="carousel-dots" class="absolute bottom-16 left-1/2 -translate-x-1/2 flex space-x-2 z-20">
+                    <span class="dot w-3 h-3 bg-white rounded-full cursor-pointer opacity-100" onclick="currentSlide(0)"></span>
+                    <span class="dot w-3 h-3 bg-white rounded-full cursor-pointer opacity-50 hover:opacity-100" onclick="currentSlide(1)"></span>
+                    <span class="dot w-3 h-3 bg-white rounded-full cursor-pointer opacity-50 hover:opacity-100" onclick="currentSlide(2)"></span>
+                    <span class="dot w-3 h-3 bg-white rounded-full cursor-pointer opacity-50 hover:opacity-100" onclick="currentSlide(3)"></span>
+                </div>
+            </div>
+
+            <p class="text-gray-700 text-lg leading-relaxed text-center">
+                Somos un equipo comprometido con la inclusión y la accesibilidad, enfocados en desarrollar herramientas tecnológicas que faciliten el aprendizaje de la Lengua de Señas Mexicana y mejoren la comunicación entre las personas.
+            </p>
+
+            <p id="btn1" onclick="toggleInfo('info1','btn1')" class="mt-6 text-blue-600 font-bold cursor-pointer hover:underline text-center">
+                Haz clic para ver más 👇
+            </p>
+
+            <div id="info1" class="max-h-0 overflow-hidden transition-all duration-500 text-gray-600 italic bg-gray-50 rounded-lg px-4 mt-4">
+                <div class="py-4">
+                    <p class="font-bold mb-3 text-center text-blue-800">Misión del Equipo Desarrollador:</p>
+                    <ul class="space-y-2 list-disc list-inside text-gray-700 not-italic">
+                        <li><strong class="text-blue-600">Innovación:</strong> Crear soluciones tecnológicas originales y funcionales.</li>
+                        <li><strong class="text-blue-600">Inclusión:</strong> Integrar perspectivas de usuarios con discapacidad en cada fase.</li>
+                        <li><strong class="text-blue-600">Calidad:</strong> Garantizar una experiencia de usuario fluida y libre de errores.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="problema" class="bg-white p-8 rounded-2xl shadow-md border-t-4 border-red-500">
+            <h2 class="text-3xl font-bold text-red-500 mb-6 flex items-center cursor-pointer" onclick="toggleInfo('info2','btn2')">
+                <span class="mr-3">❗</span> Problema
+            </h2>
+
+            <p class="text-gray-700 text-lg">
+                El proyecto aborda la urgente necesidad de inclusión y comunicación accesible en el entorno hispanohablante. Actualmente, los recursos en línea para aprender LSM suelen ser estáticos o desorganizados.
+            </p>
+
+            <p id="btn2" onclick="toggleInfo('info2','btn2')" class="mt-4 text-red-500 font-bold cursor-pointer hover:underline">
+                Haz clic para ver más 👇
+            </p>
+
+            <div id="info2" class="max-h-0 overflow-hidden transition-all duration-500 text-gray-600 bg-gray-50 rounded-lg px-4">
+                <ul class="py-4 space-y-3">
+                    <li class="flex items-start"><span class="mr-2">❌</span> <strong>Barrera de Comunicación:</strong> Brecha significativa entre la comunidad oyente y sorda que restringe la participación social.</li>
+                    <li class="flex items-start"><span class="mr-2">❌</span> <strong>Falta de Estructura:</strong> Los principiantes carecen de herramientas que combinen pedagogía con utilidad práctica.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="solucion" class="bg-white p-8 rounded-2xl shadow-md border-t-4 border-green-500">
+            <h2 class="text-3xl font-bold text-green-600 mb-6 flex items-center cursor-pointer" onclick="toggleInfo('info3','btn3')">
+                <span class="mr-3">💡</span> Solución
+            </h2>
+
+            <p class="text-gray-700 text-lg">
+                Proporcionar una plataforma didáctica centrada en el usuario que convierte el aprendizaje pasivo en práctica activa, promoviendo la accesibilidad a través de la evaluación constante.
+            </p>
+
+            <p id="btn3" onclick="toggleInfo('info3','btn3')" class="mt-4 text-green-600 font-bold cursor-pointer hover:underline">
+                Haz clic para ver más 👇
+            </p>
+
+            <div id="info3" class="max-h-0 overflow-hidden transition-all duration-500 text-gray-600 bg-gray-50 rounded-lg px-4">
+                <p class="py-4">
+                    Nuestra plataforma incluye un <strong>diccionario interactivo</strong>, quizzes dinámicos y un sistema de <strong>progreso personalizado</strong> basado en niveles.
+                </p>
+            </div>
+        </section>
+
+        <section id="objetivos" class="bg-white p-8 rounded-2xl shadow-md border-t-4 border-blue-500">
+            <h2 class="text-3xl font-bold text-blue-600 mb-6 flex items-center cursor-pointer" onclick="toggleInfo('info4','btn4')">
+                <span class="mr-3">🎯</span> Objetivos
+            </h2>
+
+            <p class="text-gray-700 text-lg">
+                Desarrollar una plataforma web didáctica, interactiva y accesible que facilite el aprendizaje inicial de la LSM mediante niveles progresivos y actividades visuales de alto impacto.
+            </p>
+
+            <p id="btn4" onclick="toggleInfo('info4','btn4')" class="mt-4 text-blue-600 font-bold cursor-pointer hover:underline">
+                Haz clic para ver más 👇
+            </p>
+
+            <div id="info4" class="max-h-0 overflow-hidden transition-all duration-500 text-gray-600 bg-gray-50 rounded-lg px-4">
+                <ul class="py-4 space-y-2 list-disc list-inside">
+                    <li>Aprendizaje progresivo y modular.</li>
+                    <li>Interacción constante mediante recursos multimedia.</li>
+                    <li>Fomentar la inclusión digital en México.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="dif" class="bg-white p-8 rounded-2xl shadow-md border-t-4 border-indigo-500">
+            <h2 class="text-3xl font-bold text-indigo-600 mb-6 flex items-center cursor-pointer" onclick="toggleInfo('info5','btn5')">
+                <span class="mr-3">🏛️</span> DIF
+            </h2>
+
+            <p class="text-gray-700 text-lg leading-relaxed">
+                Nuestra propuesta busca alinearse con el Sistema Nacional para el Desarrollo Integral de la Familia (DIF), ofreciendo herramientas que fortalezcan la atención a personas con discapacidad mediante recursos tecnológicos de vanguardia.
+            </p>
+
+            <p id="btn5" onclick="toggleInfo('info5','btn5')" class="mt-4 text-indigo-600 font-bold cursor-pointer hover:underline">
+                Haz clic para ver más 👇
+            </p>
+
+            <div id="info5" class="max-h-0 overflow-hidden transition-all duration-500 text-gray-600 bg-gray-50 rounded-lg px-4">
+                <div class="py-4 space-y-4">
+                    <p><strong>Misión:</strong> Brindar asistencia social y proteger a grupos vulnerables mediante programas de apoyo a personas con discapacidad.</p>
+                    <p><strong>Valores:</strong> Respeto, empatía, servicio y compromiso con la honestidad profesional.</p>
+                </div>
+            </div>
+        </section>
+
+
+
+    </main>
+
+    <footer class="bg-blue-600 text-white text-center py-8 mt-20">
+        <div class="mb-4">
+            <img src="Letras/logo_sin_fondo.png" class="h-12 mx-auto brightness-0 invert" alt="Logo Footer">
+        </div>
+        <p class="text-sm font-bold tracking-widest uppercase">© 2026 Mis Manos Hablarán</p>
+        <p class="text-xs mt-2 opacity-60">Puebla, México - Ingeniería en Software</p>
+    </footer>
+
+    <script>
+        // --- LÓGICA DEL CARRUSEL ---
+        let currentIndex = 0;
+        const slides = document.querySelectorAll('.carousel-item');
+        const dots = document.querySelectorAll('.dot');
+        const totalSlides = slides.length;
+        let carouselTimer;
+
+        function showSlide(index) {
+            // Resetear timer para que no salte inmediatamente después de clic manual
+            stopCarousel();
+
+            if (index < 0) index = totalSlides - 1;
+            if (index >= totalSlides) index = 0;
+
+            // Ocultar actual
+            slides[currentIndex].classList.remove('active');
+            dots[currentIndex].classList.add('opacity-50');
+            dots[currentIndex].classList.remove('opacity-100');
+
+            currentIndex = index;
+
+            // Mostrar nueva
+            slides[currentIndex].classList.add('active');
+            dots[currentIndex].classList.remove('opacity-50');
+            dots[currentIndex].classList.add('opacity-100');
+
+            // Reiniciar timer
+            startCarousel();
+        }
+
+        function nextSlide() {
+            showSlide(currentIndex + 1);
+        }
+
+        function prevSlide() {
+            showSlide(currentIndex - 1);
+        }
+
+        function currentSlide(index) {
+            showSlide(index);
+        }
+
+        // Funciones para autoplay
+        function startCarousel() {
+            carouselTimer = setInterval(nextSlide, 4000); // Gira cada 4 segundos
+        }
+
+        function stopCarousel() {
+            clearInterval(carouselTimer);
+        }
+
+        // Iniciar carrusel al cargar la página
+        startCarousel();
+
+
+        // --- LÓGICA DE MODALES ---
+        function toggleInfo(infoId, btnId) {
+            let info = document.getElementById(infoId);
+            let btn = document.getElementById(btnId);
+
+            if (info.classList.contains("max-h-0")) {
+                info.classList.remove("max-h-0");
+                info.classList.add("max-h-96"); // Altura máxima permitida
+                btn.innerText = "Ver menos 🔼";
+            } else {
+                info.classList.add("max-h-0");
+                info.classList.remove("max-h-96");
+                btn.innerText = "Haz clic para ver más 👇";
+            }
+        }
+
+        // --- NAVEGACIÓN ---
+        function irALogin() {
+            window.location.href = "index.html";
+        }
+    </script>
+
+</body>
+
+</html>
